@@ -417,7 +417,7 @@ With the cuts functions we also compute the SPE waveform (that can be visualized
 
 If everything is working as it should toy should obtain the following histograms (raw and fitted) and a txt file with the calibration parameters (if confirmed when asked through terminal)
 
-![output1_calibration](https://user-images.githubusercontent.com/80100549/216780517-83626377-c8d2-4175-a8bd-52f335516c99.png)
+![output1_calibration](https://user-images.githubusercontent.com/80100549/216780517-83626377-c8d2-4175-a8bd-52f335516c99.png | width=50)
 ![output2_calibration](https://user-images.githubusercontent.com/80100549/216780515-670d931d-8421-4d09-a590-9472c308d12a.png)
 ![output4_calibration](https://user-images.githubusercontent.com/80100549/216780646-c74b5aab-069f-466b-a547-d63fc52f7919.png)
 
