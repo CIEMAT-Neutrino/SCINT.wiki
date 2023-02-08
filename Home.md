@@ -355,8 +355,9 @@ It will be used for calibrating the sensors in the following macro.
 
 ![output_process](https://user-images.githubusercontent.com/80100549/216780212-01d52730-1675-42e6-ad15-472f793e7d02.png)
 
+## 03Integration <a ID="calibration"></a>
 
-## 03Calibration <a ID="calibration"></a>
+## 04Calibration <a ID="calibration"></a>
 
 
 Compute a calibration ($\verb+ChargeAveRange [pC]+$) histogram where the peaks for the PED/1PE/2PE etc are fitted to obtain the gain. 
@@ -422,14 +423,14 @@ If everything is working as it should toy should obtain the following histograms
 
 :heavy_check_mark: $\textcolor{lightgreen}{OK}$ Everything is working well :)
 
-## 04Scintillation <a ID="scintillation"></a>
+## 05Scintillation <a ID="scintillation"></a>
 
 
 
 
 
 
-## 05Deconvolution <a ID="deconvolution"></a>
+## 06Deconvolution <a ID="deconvolution"></a>
 
 
 
