@@ -485,13 +485,11 @@ for r in runs:
 
 
 The individual events of different channels can be visualized together and with AveWvf superposed.
-
-PONER GIF
+![Grabación de pantalla desde 01-02-23 12 39 20(3)](https://user-images.githubusercontent.com/91522688/217506601-cdc2ab02-2281-49fb-ac2e-c378989945a5.gif)
 
 
 This macro could be used to visualize histograms (with/without applying cuts). In the following picture you can see different options (not all at the same time):
-
-PONER GIF
+![Grabación de pantalla desde 01-02-23 12 46 21](https://user-images.githubusercontent.com/91522688/217506651-a1859d58-5fdb-45ed-a703-3c80c9951a3e.gif)
 
 
 
