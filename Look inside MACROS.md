@@ -1,7 +1,3 @@
-# Look inside MACROS <a ID="macros"></a>
-
-
-
 ## 00Raw2Np <a ID="raw"></a>
 
 

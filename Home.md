@@ -38,7 +38,7 @@ $\large{\textbf{R. Alvarez, A. de la Torre, L. Perez, S. Manthey}} $
     * [04Scintillation.py](#scintillation)
     * [05Deconvolution.py](#deconvolution)
     * [0XVisEvent.py](#visevent)
-* [Look inside LIB](#lib)
+* [Look inside LIB](https://github.com/CIEMAT-Neutrino/CYTHON_TOOLS/wiki/Look-inside-LIB)
     * [io_functions.py](#io)
     * [ana_functions.py](#ana)
     * [wvf_functions.py](#wvf)
@@ -505,27 +505,6 @@ The individual events of different channels can be visualized together and with 
 
 This macro could be used to visualize histograms (with/without applying cuts). In the following picture you can see different options (not all at the same time):
 ![Grabación de pantalla desde 01-02-23 12 46 21](https://user-images.githubusercontent.com/91522688/217506651-a1859d58-5fdb-45ed-a703-3c80c9951a3e.gif)
-
-
-
-
-
-***
-# Look inside LIB <a ID="lib"></a>
-
-## io_functions <a ID="io"></a> 
-
-## ana_functions <a ID="ana"></a>
-
-## wvf_functions <a ID="wvf"></a>
-
-## vis_functions <a ID="vis"></a>
-
-## dec_functions <a ID="dec"></a>
-
-## fit_functions <a ID="fit"></a>
-
-
 
 
 
