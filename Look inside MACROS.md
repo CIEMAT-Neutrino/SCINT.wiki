@@ -146,3 +146,157 @@ It will be used for calibrating the sensors in the following macro.
 ```bash
    python3 02Process.py MergeDebug
 ```
+
+![output_process](https://user-images.githubusercontent.com/80100549/216780212-01d52730-1675-42e6-ad15-472f793e7d02.png)
+
+## 03Integration <a ID="calibration"></a>
+
+## 04Calibration <a ID="calibration"></a>
+
+
+Compute a calibration ($\verb+ChargeAveRange [pC]+$) histogram where the peaks for the PED/1PE/2PE etc are fitted to obtain the gain. 
+
+
+```python
+try:
+    input_file = sys.argv[1]
+except IndexError:
+    input_file = input("Please select input File: ")
+
+info = read_input_file(input_file)
+
+runs = []; channels = []
+runs = np.append(runs,info["CALIB_RUNS"])
+channels = np.append(channels,info["CHAN_STNRD"])      
+
+for run, ch in product(runs.astype(int),channels.astype(int)):
+    my_runs = load_npy([run],[ch], branch_list=["ADC","ChargeAveRange"], info=info,compressed=True)#preset="ANA"
+
+    print_keys(my_runs)
+
+    int_key = ["ChargeAveRange"]
+    OPT = {
+        "LOGY": False,
+        "PRINT_KEYS":False,
+        "SHOW": True
+        }
+
+    ## Calibration ##
+    print("Run ", run, "Channel ", ch)
+    popt, pcov, perr = calibrate(my_runs,int_key,OPT)
+    
+    ## Calibration parameters = mu,height,sigma,gain,sn0,sn1,sn2 ##
+    save_calibration = compute_cal_parameters(popt, pcov)
+    calibration_txt(run, ch, info=info, array_parameters=save_calibration)
+    
+    ## SPE Average Waveform ##
+    SPE_min_charge = popt[3]-popt[5]
+    SPE_max_charge = popt[3]+popt[5]
+    cut_min_max(my_runs, int_key, limits = {int_key[0]: [SPE_min_charge,SPE_max_charge]})
+    average_wvfs(my_runs,centering="NONE",cut_label="SPE")
+
+    save_proccesed_variables(my_runs,info=info,branch_list=["AveWvfSPE"])
+```
+
+The parameters are computed from the best fit parameters and covariance matrix obtained from the curve_fit function. These parameters are saved in a txt for each channel.
+
+With the cuts functions we also compute the SPE waveform (that can be visualized with the Vis macros)
+
+:fast_forward: $\textcolor{orange}{RUN}$ (in `macros` folder)
+```bash
+   python3 03Calibration.py MergeDebug
+```
+
+![output3_calibration](https://user-images.githubusercontent.com/80100549/216780474-e27de638-6480-4493-be7d-d862071ce3fb.png)
+
+If everything is working as it should toy should obtain the following histograms (raw and fitted) and a txt file with the calibration parameters (if confirmed when asked through terminal)
+
+![output1_calibration](https://user-images.githubusercontent.com/80100549/216780517-83626377-c8d2-4175-a8bd-52f335516c99.png | width=50)
+![output2_calibration](https://user-images.githubusercontent.com/80100549/216780515-670d931d-8421-4d09-a590-9472c308d12a.png)
+![output4_calibration](https://user-images.githubusercontent.com/80100549/216780646-c74b5aab-069f-466b-a547-d63fc52f7919.png)
+
+:heavy_check_mark: $\textcolor{lightgreen}{OK}$ Everything is working well :)
+
+## 05Scintillation <a ID="scintillation"></a>
+
+
+
+
+
+
+## 06Deconvolution <a ID="deconvolution"></a>
+
+
+
+
+
+
+## 0XVisEvent <a ID="visevent"></a>
+
+
+We can visualize the individual events from the moment we pre-process the waveforms and obtain RawInfo.
+
+
+```python
+try:
+    input_folder = sys.argv[1]
+    input_runs = sys.argv[2]
+    input_channels = sys.argv[3]
+except IndexError:
+    input_folder = input("Please select FOLDER (e.g Feb22_2): ")
+    input_runs = input("Please select RUNS (separated with commas): ")
+    input_channels = input("Please select CHANNELS (separated with commas): ")
+
+runs     = [int(r) for r in input_runs.split(",")]
+channels = [int(c) for c in input_channels.split(",")]
+
+info = {"MONTH": [input_folder]}
+OPT  = {
+    "MICRO_SEC":   True,
+    "NORM":        False,                # Runs can be displayed normalised (True/False)
+    "LOGY":        False,               # Runs can be displayed in logy (True/False)
+    "SHOW_AVE":    "AveWvfSPE",             # If computed, vis will show average (AveWvf,AveWvfSPE,etc.)
+    "SHOW_PARAM":  True,                 # Print terminal information (True/False)
+    "CHARGE_KEY":  "ChargeAveRange",     # Select charge info to be displayed. Default: "ChargeAveRange" (if computed)
+    "PEAK_FINDER": False,                # Finds possible peaks in the window (True/False)
+    "LEGEND":      False                 # Shows plot legend (True/False)
+    }
+###################################
+
+##### LOAD RUNS #####
+# my_runs = load_npy(runs,channels,preset="RAW",info=info,compressed=True)
+my_runs = load_npy(runs,channels,preset="ANA",info=info,compressed=True)
+print(my_runs[runs[0]][channels[0]].keys())
+#####################
+
+##### EVENT VISUALIZER #####
+# vis_npy(my_runs, ["RawADC"], evt_sel = -1, same_plot = False, OPT = OPT) # Input variables should be lists of integers
+vis_npy(my_runs, ["ADC"], evt_sel = -1, same_plot = False, OPT = OPT) # Input variables should be lists of integers
+#####################
+
+##### CUTS #####
+cut_min_max(my_runs, ["PeakAmp"], {"PeakAmp": [18,1000]})
+# cut_min_max_sim(my_runs, ["PeakAmp", "ChargeAveRange"], {"PeakAmp": [30,45], "ChargeAveRange": [1.2, 2]})
+# cut_lin_rel(my_runs, ["PeakAmp", "ChargeAveRange"])
+################
+
+##### HISTOGRAMS #####
+for r in runs:
+    for c in channels:
+        vis_var_hist(my_runs, r, c, "PeakAmp", [0.1,99.9], OPT = {"Show": True})
+        # vis_var_hist(my_runs, r, c, "ChargeAveRange",[0.1,99.9], {"Show": True})
+        # vis_two_var_hist(my_runs, r, c, ["PeakAmp", "ChargeAveRange"], OPT = {"Show": True})
+######################
+```
+:fast_forward: $\textcolor{orange}{RUN}$ (in `macros` folder)
+```bash
+   python3 0XVisEvent.py MergeDebug 1 0,1
+```
+
+
+The individual events of different channels can be visualized together and with AveWvf superposed.
+![Grabación de pantalla desde 01-02-23 12 39 20(3)](https://user-images.githubusercontent.com/91522688/217506601-cdc2ab02-2281-49fb-ac2e-c378989945a5.gif)
+
+
+This macro could be used to visualize histograms (with/without applying cuts). In the following picture you can see different options (not all at the same time):
+![Grabación de pantalla desde 01-02-23 12 46 21](https://user-images.githubusercontent.com/91522688/217506651-a1859d58-5fdb-45ed-a703-3c80c9951a3e.gif)
