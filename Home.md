@@ -201,7 +201,7 @@ This input file could be introduced as a terminal argument when we run the macro
 ***
 
 
-## EXTRA
+<!-- ## EXTRA
 
 :information_source: $\textcolor{lightblue}{Info}$
 :fast_forward: $\textcolor{orange}{Example}$
@@ -210,4 +210,4 @@ This input file could be introduced as a terminal argument when we run the macro
 :heavy_check_mark: $\textcolor{lightgreen}{Success}$
 :warning: $\textcolor{yellow}{Warning}$
 :x: $\textcolor{red}{Error}$
-:bangbang: $\textcolor{red}{Danger}$
+:bangbang: $\textcolor{red}{Danger}$ -->
