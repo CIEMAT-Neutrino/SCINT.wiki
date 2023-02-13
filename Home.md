@@ -192,10 +192,10 @@ This input file could be introduced as a terminal argument when we run the macro
    python3 macro.py InputFile
 ```
 
-## Windows <a ID="windows"></a>
+<!-- ## Windows <a ID="windows"></a>
 
 
-## MacOS <a ID="macos"></a>
+## MacOS <a ID="macos"></a> -->
 
 
 ***
