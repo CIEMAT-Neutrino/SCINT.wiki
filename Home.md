@@ -30,14 +30,17 @@ $\large{\textbf{R. Alvarez, A. de la Torre, L. Perez, S. Manthey}} $
     * [Linux](#linux)
     * [Windows](#windows)
     * [MacOS](#macos)
+
 * [Look inside MACROS](https://github.com/CIEMAT-Neutrino/CYTHON_TOOLS/wiki/Look-inside-MACROS)
-    * [00Raw2Np.py](#raw)
-    * [01PreProcess.py](#pre-process)
-    * [02Processs.py](#process)
-    * [03Calibration.py](#calibration)
-    * [04Scintillation.py](#scintillation)
-    * [05Deconvolution.py](#deconvolution)
-    * [0XVisEvent.py](#visevent)
+    * [00Raw2Np.py](https://github.com/CIEMAT-Neutrino/CYTHON_TOOLS/wiki/Look-inside-MACROS#00raw2np-)
+    * [01PreProcess.py](https://github.com/CIEMAT-Neutrino/CYTHON_TOOLS/wiki/Look-inside-MACROS#01preprocess-)
+    * [02Processs.py](https://github.com/CIEMAT-Neutrino/CYTHON_TOOLS/wiki/Look-inside-MACROS#02processs-)
+    * [03Integration.py](https://github.com/CIEMAT-Neutrino/CYTHON_TOOLS/wiki/Look-inside-MACROS#04integration-)
+    * [04Calibration.py](https://github.com/CIEMAT-Neutrino/CYTHON_TOOLS/wiki/Look-inside-MACROS#04calibration-)
+    * [05Scintillation.py](https://github.com/CIEMAT-Neutrino/CYTHON_TOOLS/wiki/Look-inside-MACROS#05scintillation-)
+    * [06Deconvolution.py](https://github.com/CIEMAT-Neutrino/CYTHON_TOOLS/wiki/Look-inside-MACROS#06deconvolution-)
+    * [0XVisEvent.py](https://github.com/CIEMAT-Neutrino/CYTHON_TOOLS/wiki/Look-inside-MACROS#0xvisevent-)
+    
 * [Look inside LIB](https://github.com/CIEMAT-Neutrino/CYTHON_TOOLS/wiki/Look-inside-LIB)
     * [io_functions.py](#io)
     * [ana_functions.py](#ana)
@@ -87,30 +90,47 @@ The idea is that all the functions used are compatible between them and moreover
 
 # Getting started - Setup <a ID="setup"></a>
 
+We recommend to use [VSCode](https://code.visualstudio.com/) as editor for begginers (and not so beginners).
+
 Download the library by cloning it from GitHub with:
 
 ```bash
+   (sudo app install git)
    git clone https://github.com/CIEMAT-Neutrino/CYTHON_TOOLS.git 
+   cd CYTHON_TOOLS
+   code .
 ```
+
+Please, create a branch for including changes in the library and if everything wirks as it should you could merge with the main one.
+
+[imagenes_branches]
 
 The library is arranged in the folders you see in the following image:
 
 ![clone](https://user-images.githubusercontent.com/80100549/216777145-573e716c-70ac-41c7-9bd1-a8873778e4d8.png)
 
 
+$\verb+\scripts+$ → the scripts are used to configure the needed packages for the library
+
 $\verb+\input+$ → input txt files are stored here and they are used as input in all the macros
 
-$\verb+\lib+$ → libraries where all the functions are stored (see #lib section for more details)
+$\verb+\lib+$ → libraries where all the functions are stored (see [LIB](https://github.com/CIEMAT-Neutrino/CYTHON_TOOLS/wiki/Look-inside-LIB) section for more details)
 
-$\verb+\macros+$ → macros we will run to analyse the data (see #macros section for more details)
+$\verb+\macros+$ → macros we will run to analyse the data (see [MACROS](https://github.com/CIEMAT-Neutrino/CYTHON_TOOLS/wiki/Look-inside-MACROS) for more details)
 
 $\verb+\notebooks+$ → some useful notebooks for interactive visualization
+
+If you have never worked with python you need to install it firstly with
+```bash
+   sudo apt update
+   sudo apt install python3-pip
+```
 
 Second step is installing all the packages needed for the library to run. This is prepared in the $\verb+scripts+$ folder </p>
 
 ```bash
    cd scripts
-   ./setup.sh
+   sh setup.sh
 ```
 
 Which will install all the dependencies added as requirements in $\verb+requirements.txt+$ and $\verb+requirementsTeX.txt+$
@@ -125,10 +145,15 @@ Now you will have two new folders $\verb+\data+$ where we will store the raw and
 The next step will be copy the raw data to start working with it. You can configure this in the $\verb+\copy_data.sh+$ script. 
 
 ```bash
-   ./copy_data.sh
+   sh copy_data.sh AFS_USER (AFS_PCAE)
 ```
+You need to provide your afs user to access the folder with the raw data which is stored in /pnfs/ciemat.es/data/neutrinos/. You can also introduce your pcae number otherwise a default configuration will be used.
+
+[copy_data]
 
 By default it is configured to copy one run of each type of Feb22_2 campaign (our reference campagin) but later on you can change it! The copied data (from pnfs) are stored in $\verb+\/data/Feb22_2/raw.sh+$
+
+:space_invader:  $\textcolor{purple}{Recommendation}$ It is recommended not to change the content of the scripts so that anyone can run the library from scratch with the initial configuration (except to include improvements, of course). If you want to reuse any, copy it to a folder with your name that is not updated with git (see  $\verb+.gitignore+$ file).
 
 
 > :bulb: $\textcolor{white}{Tip:}$
@@ -136,14 +161,16 @@ By default it is configured to copy one run of each type of Feb22_2 campaign (ou
 > Now you can check the last script to get ideas on how the CYTHON TOOLs library works (```sh MergeDebug.sh```) However this is explained in more detail in the following sections.
 
 
+***
+
 > :information_source: $\textcolor{lightblue}{Info}$
 >
-> Ideally we want to work in $\verb+/pnfs/ciemat.es/data/neutrinos/FOLDER+$ and so we mount the folder in our computer with:     
+> Ideally we want to work in $\verb+/pnfs/ciemat.es/data/neutrinos/FOLDER+$ and so we would mount the folder in our computer with:     
 
 ```bash
    sshfs USER@pcaeXYZ.ciemat.es:/pnfs/ciemat.es/data/neutrinos/FOLDER ../data
 ```
-:warning: Making sure empty data folder exists :warning: (you will need to change the default configuration built with the setup script)
+:warning: Making sure empty data folder exists :warning: (you will need to change the name of your data folder created by the default configuration built with the setup script)
 
 Once this is done we will find in the following distribution:                                                          
 
@@ -164,22 +191,40 @@ To perform the analysis we will run the different macros. All of them need as in
    # Do not use spaces " " except between KEYWORD and input variables
    # If input variables are a list, use "," as a separator
 
-   RAW_DATA: DAT
-   MONTH: Feb22_2
+    ########################
+    ####   DAQ INFO     ####
+    ########################
+    TYPE: ADC
+    MODEL: 5725S
+    BITS: 16384
+    DYNAMIC_RANGE: 2
+    SAMPLING: 4e-9
 
-   SAMPLING: 4e-9
+    ########################
+    ####   RUNS INFO    ####
+    ########################
+    RAW_DATA: DAT
+    MONTH: Feb22_2
 
-   OV_LABEL: OV1
+    OV_LABEL: OV1
 
-   MUONS_RUNS: 29
-   LIGHT_RUNS: 9
-   ALPHA_RUNS: 25
-   CALIB_RUNS: 1
+    MUONS_RUNS: 29
+    LIGHT_RUNS: 9
+    ALPHA_RUNS: 25
+    CALIB_RUNS: 1,8
 
-   CHAN_LABEL: SiPM0,SC
-   CHAN_STNRD: 0,6
-   CHAN_CALIB: 0,6
-   CHAN_POLAR: -1,1
+    CHAN_LABEL: SiPM0,PMT,SC
+    CHAN_TOTAL: 0,4,6
+    CHAN_POLAR: -1,-1,1
+    CHAN_AMPLI: 250,50,1030
+
+    ########################
+    ####  CHARGE INFO   ####
+    ########################
+    TYPE: ChargeAveRange,ChargeRange
+    REF: AveWvf
+    I_RANGE: -1
+    F_RANGE: 8
 ```
 
 This input file could be introduced as a terminal argument when we run the macros otherwise it will be asked as an input afterwards.
@@ -189,7 +234,7 @@ This input file could be introduced as a terminal argument when we run the macro
 
 ```bash
    cd ../macros
-   python3 macro.py InputFile
+   python3 XXmacro.py InputFile
 ```
 
 <!-- ## Windows <a ID="windows"></a>

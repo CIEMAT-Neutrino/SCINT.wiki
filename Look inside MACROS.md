@@ -2,26 +2,18 @@
 
 
 Converts the $\verb+.dat+$ files from $\verb+/data/MONTH/raw+$ into $\verb+.npz+$ files at $\verb+/data/MONTH/npy+$ 
-
+(se rompe si le pasas una run que no existe --> pmt problem)
 
 ```python
-try:
-    input_file = sys.argv[1]
-except IndexError:
-    input_file = input("Please select input File: ")
-
-info = read_input_file(input_file)
-
 runs = []; channels = []
 runs = np.append(runs,info["CALIB_RUNS"])
-# runs = np.append(runs,info["LIGHT_RUNS"])
-# runs = np.append(runs,info["ALPHA_RUNS"])
-# runs = np.append(runs,info["MUONS_RUNS"])
+runs = np.append(runs,info["LIGHT_RUNS"])
+runs = np.append(runs,info["ALPHA_RUNS"])
+runs = np.append(runs,info["MUONS_RUNS"])
 
-channels = np.append(channels,info["CHAN_STNRD"])
+channels = np.append(channels,info["CHAN_TOTAL"])
 
 # From the input txt file you can choose the extension of your input file
-
 # NEEDS UPDATE!
 # if info["RAW_DATA"][0] == "ROOT":
 #     print("----- Taking a .root file as input data -----")
