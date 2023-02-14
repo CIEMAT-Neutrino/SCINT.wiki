@@ -217,6 +217,12 @@ If everything is working as it should toy should obtain the following histograms
 
 
 ## 06Deconvolution <a ID="deconvolution"></a>
+Before runing the deconvolution macro make sure you have a clean laser/led signal that can be used as a template. The macro will load the alpha runs and rescale the light signal to the SPE amplitude according to AveWvfSPE calculated at calibration stage.
+
+ - Firstly, the average wvfs are deconvolved. From these the gauss filter cut-off (from the wiener filter fit) is extracted and saved.
+ - Secondly, the previous calculated gauss filter is applied to deconvolve the ADC wvfs.
+ - Finally, the deconvolved wvfs are saved for further process using the standard workflow.  
+
 ```python
 info = read_input_file(input_file)
 channels = []
