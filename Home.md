@@ -100,9 +100,15 @@ Download the library by cloning it from GitHub with:
    code .
 ```
 
-Please, create a branch for including changes in the library and if everything wirks as it should you could merge with the main one.
+![clone_repository](https://user-images.githubusercontent.com/80100549/218748582-0a76e491-16c8-4672-a87f-568ca65320f6.png)
 
-[imagenes_branches]
+Please, create a branch for including changes in the library and if everything works as it should you could merge with the main one.
+
+<img align="center" src="https://user-images.githubusercontent.com/80100549/218749017-8411bc0a-3a3b-4dc6-b28b-88bbdeda450d.png" height="400">
+<img align="center" src="https://user-images.githubusercontent.com/80100549/218749075-2e6a301d-31d1-4e6d-bc44-df447f6a301d.png" height="400">
+
+![name_branch](https://user-images.githubusercontent.com/80100549/218749089-f20ef239-a168-4d84-9c96-87ae5a832960.png)
+<img align="center" src="https://user-images.githubusercontent.com/80100549/218749416-e3096903-a453-4be7-9155-dfaa2f32b083.png" height="400">
 
 The library is arranged in the folders you see in the following image:
 
@@ -134,7 +140,9 @@ Second step is installing all the packages needed for the library to run. This i
 
 Which will install all the dependencies added as requirements in $\verb+requirements.txt+$ and $\verb+requirementsTeX.txt+$
 
-images installation
+![installation](https://user-images.githubusercontent.com/80100549/218751282-a3579036-0b89-41ba-bc51-7d6d8d76387a.png)
+
+
 
 > :heavy_check_mark: $\textcolor{lightgreen}{SUCCESS}$ 
 > Everything is working well.
@@ -148,11 +156,11 @@ The next step will be copy the raw data to start working with it. You can config
 ```
 You need to provide your afs user to access the folder with the raw data which is stored in /pnfs/ciemat.es/data/neutrinos/. You can also introduce your pcae number otherwise a default configuration will be used.
 
-[copy_data]
+![copy_data](https://user-images.githubusercontent.com/80100549/218751409-d9da51db-62f0-425b-85dc-9eb620133921.png)
 
 By default it is configured to copy one run of each type of Feb22_2 campaign (our reference campagin) but later on you can change it! The copied data (from pnfs) are stored in $\verb+\/data/Feb22_2/raw.sh+$
 
-:space_invader:  $\textcolor{purple}{Recommendation}$ It is recommended not to change the content of the scripts so that anyone can run the library from scratch with the initial configuration (except to include improvements, of course). If you want to reuse any, copy it to a folder with your name that is not updated with git (see  $\verb+.gitignore+$ file).
+:space_invader:  $\textcolor{purple}{Recommendation \rightarrow}$ It is recommended not to change the content of the scripts so that anyone can run the library from scratch with the initial configuration (except to include improvements, of course). If you want to reuse any, copy it to a folder with your name that is not updated with git (see  $\verb+.gitignore+$ file). :space_invader: 
 
 
 > :bulb: $\textcolor{white}{Tip:}$
@@ -160,6 +168,7 @@ By default it is configured to copy one run of each type of Feb22_2 campaign (ou
 > Now you can check the last script to get ideas on how the CYTHON TOOLs library works (```sh MergeDebug.sh```) However this is explained in more detail in the following sections.
 
 
+***
 ***
 
 > :information_source: $\textcolor{lightblue}{Info}$
@@ -177,8 +186,9 @@ $\verb+data/MONTH/raw/runXX+$      with the waveY.dat files and
 
 $\verb+data/MONTH/npy/runXX_chYY+$ with npz created. (npz_names=keys of the my_runs dict in the macros' workflow) 
 
-
 ***
+***
+
 # How to RUN <a ID="run"></a>
 
 To perform the analysis we will run the different macros. All of them need as input a txt file where we include the information of the runs we are analysing. In the $\verb+/input+$ folder you will find examples of txt files where we choose the runs/ch.
