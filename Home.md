@@ -29,7 +29,6 @@ $\large{\textbf{R. Alvarez, A. de la Torre, L. Perez, S. Manthey}} $
 * [How to RUN](#run)
     * [Linux](#linux)
     * [Windows](#windows)
-    * [MacOS](#macos)
 
 * [Look inside MACROS](https://github.com/CIEMAT-Neutrino/CYTHON_TOOLS/wiki/Look-inside-MACROS)
     * [00Raw2Np.py](https://github.com/CIEMAT-Neutrino/CYTHON_TOOLS/wiki/Look-inside-MACROS#00raw2np-)
@@ -40,7 +39,7 @@ $\large{\textbf{R. Alvarez, A. de la Torre, L. Perez, S. Manthey}} $
     * [05Scintillation.py](https://github.com/CIEMAT-Neutrino/CYTHON_TOOLS/wiki/Look-inside-MACROS#05scintillation-)
     * [06Deconvolution.py](https://github.com/CIEMAT-Neutrino/CYTHON_TOOLS/wiki/Look-inside-MACROS#06deconvolution-)
     * [0XVisEvent.py](https://github.com/CIEMAT-Neutrino/CYTHON_TOOLS/wiki/Look-inside-MACROS#0xvisevent-)
-    
+
 * [Look inside LIB](https://github.com/CIEMAT-Neutrino/CYTHON_TOOLS/wiki/Look-inside-LIB)
     * [io_functions.py](#io)
     * [ana_functions.py](#ana)
@@ -232,15 +231,51 @@ This input file could be introduced as a terminal argument when we run the macro
 
 ## Linux <a ID="linux"></a>
 
+All the previous instrucctions are based on a Linux operating system. In summary to run the macros you will need to type:
+
 ```bash
    cd ../macros
    python3 XXmacro.py InputFile
 ```
 
-<!-- ## Windows <a ID="windows"></a>
+## Windows <a ID="windows"></a>
 
+The procedure is very similar, here we summarize the principal steps to follow:
 
-## MacOS <a ID="macos"></a> -->
+0.- Install [Git](https://git-scm.com/download/win) (to clone the repo)
+
+1.- Clone the repository:
+    OPTION#1
+    - Open command palette
+    - Type clone (git)
+    - Introduce the direction of the repository (https://github.com/CIEMAT-Neutrino/CYTHON_TOOLS.git) 
+    - Choose the folder to allocate the repository and open
+
+    OPTION#2
+    - From the TOOL_BAR select __Terminal__
+    - Open a new one  and select the $\verb+ +v +$ bottom
+    - Choose $\verb+Git Bash+$ and run
+
+    ```bash
+    git clone https://github.com/CIEMAT-Neutrino/CYTHON_TOOLS.git 
+    cd CYTHON_TOOLS
+    code .
+    ```
+2.- Install python+[pip3](https://bootstrap.pypa.io/get-pip.py)
+    - Install the recommended extensions for Python (VSCode suggestions)
+        ```bash
+        curl https://bootstrap.pypa.io/get-pip.py -o get-pip.py
+
+        python --version
+            --> Python X.XX.X
+
+        python -m pip install --upgrade pip
+        ```
+    - Open cmd as administrator + VSCode WSL Extensions
+        ```bash
+        wsl --install
+        ```
+    - Ideally with $\verb+wsl+$ you can open VS ($\verb+code .+$) and run the commands as in linux
 
 
 ***
