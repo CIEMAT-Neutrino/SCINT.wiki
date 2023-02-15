@@ -158,7 +158,7 @@ You need to provide your afs user to access the folder with the raw data which i
 
 ![copy_data](https://user-images.githubusercontent.com/80100549/218751409-d9da51db-62f0-425b-85dc-9eb620133921.png)
 
-By default it is configured to copy one run of each type of Feb22_2 campaign (our reference campagin) but later on you can change it! The copied data (from pnfs) are stored in $\verb+\/data/Feb22_2/raw.sh+$
+By default it is configured to copy one run of each type of Feb22_2 campaign (our reference campagin) but later on you can change it! The copied data (from pnfs) are stored in $\verb+\/data/Feb22_2/raw/runXX+$
 
 :space_invader:  $\textcolor{purple}{Recommendation \rightarrow}$ It is recommended not to change the content of the scripts so that anyone can run the library from scratch with the initial configuration (except to include improvements, of course). If you want to reuse any, copy it to a folder with your name that is not updated with git (see  $\verb+.gitignore+$ file). :space_invader: 
 
