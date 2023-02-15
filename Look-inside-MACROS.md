@@ -2,7 +2,6 @@
 
 
 Converts the $\verb+.dat+$ files from $\verb+/data/MONTH/raw+$ into $\verb+.npz+$ files at $\verb+/data/MONTH/npy+$ 
-(se rompe si le pasas una run que no existe --> pmt problem)
 
 ```python
 runs = []; channels = []
