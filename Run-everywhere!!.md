@@ -5,9 +5,14 @@ It is posible to run from a browser with a CIEMAT tool, you only need a $\verb+a
 Type in your browser:
 ```
 https://gaejupyter.ciemat.es/
+
 ```
 
-And introduce your $\ver+afs+$ credentials. You will access to a launcher from which you can use terminals or jupyter notebooks as usual.
+![gaejupyter](https://user-images.githubusercontent.com/80100549/219389148-45dbcb20-1b1c-4ee7-8de4-aad1525aa568.png)
+
+And introduce your $\verb+afs+$ credentials. You will access to a launcher from which you can use terminals or jupyter notebooks as usual.
+
+![launcher](https://user-images.githubusercontent.com/80100549/219389440-dd723bdb-ff6a-491f-9a12-5a260a336f9a.png)
 
 Open a terminal and try running the macros with:
 
@@ -67,3 +72,5 @@ In the input file you should introduce the information of the runs you want to a
     I_RANGE: -1
     F_RANGE: 8
 ```
+
+(we are working on the visualization in jupyter notebooks)
