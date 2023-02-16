@@ -74,3 +74,5 @@ In the input file you should introduce the information of the runs you want to a
 ```
 
 (we are working on the visualization in jupyter notebooks)
+Pruebas:
+{% include_relative output.html} 
