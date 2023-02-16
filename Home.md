@@ -158,7 +158,7 @@ You need to provide your afs user to access the folder with the raw data which i
 
 ![copy_data](https://user-images.githubusercontent.com/80100549/218751409-d9da51db-62f0-425b-85dc-9eb620133921.png)
 
-By default it is configured to copy one run of each type of Feb22_2 campaign (our reference campagin) but later on you can change it! The copied data (from pnfs) are stored in $\verb+\/data/Feb22_2/raw.sh+$
+By default it is configured to copy one run of each type of Feb22_2 campaign (our reference campagin) but later on you can change it! The copied data (from pnfs) are stored in $\verb+\/data/Feb22_2/raw/runXX+$
 
 :space_invader:  $\textcolor{purple}{Recommendation \rightarrow}$ It is recommended not to change the content of the scripts so that anyone can run the library from scratch with the initial configuration (except to include improvements, of course). If you want to reuse any, copy it to a folder with your name that is not updated with git (see  $\verb+.gitignore+$ file). :space_invader: 
 
@@ -241,7 +241,7 @@ This input file could be introduced as a terminal argument when we run the macro
 
 ## Linux <a ID="linux"></a>
 
-All the previous instrucctions are based on a Linux operating system. In summary to run the macros you will need to type:
+All the previous instructions are based on a Linux operating system. In summary to run the macros you will need to type:
 
 ```bash
    cd ../macros
@@ -255,37 +255,59 @@ The procedure is very similar, here we summarize the principal steps to follow:
 0.- Install [Git](https://git-scm.com/download/win) (to clone the repo)
 
 1.- Clone the repository:
-    OPTION#1
-    - Open command palette
-    - Type clone (git)
-    - Introduce the direction of the repository (https://github.com/CIEMAT-Neutrino/CYTHON_TOOLS.git) 
-    - Choose the folder to allocate the repository and open
 
-    OPTION#2
-    - From the TOOL_BAR select __Terminal__
-    - Open a new one  and select the $\verb+ +v +$ bottom
-    - Choose $\verb+Git Bash+$ and run
+>   OPTION#1
+> * Open command palette
+> * Type clone (git)
+> * Introduce the direction of the repository (https://github.com/CIEMAT-Neutrino/CYTHON_TOOLS.git) 
+> * Choose the folder to allocate the repository and open
 
-    ```bash
-    git clone https://github.com/CIEMAT-Neutrino/CYTHON_TOOLS.git 
+
+>   OPTION#2
+> *  From the TOOL_BAR select _Terminal_
+> *  Open a new one  and select the $\verb+ \plus v +$ bottom
+> *  Choose $\verb+ Git Bash+$ and run
+
+```bash
+    git clone https://github.com/CIEMAT-Neutrino/CYTHON_TOOLS.git
     cd CYTHON_TOOLS
     code .
-    ```
+```
+
+![git_bash](https://user-images.githubusercontent.com/80100549/218781555-233df5f9-9e55-4daf-bd8e-2220d753c22f.png)
+
+![win_clone](https://user-images.githubusercontent.com/80100549/218781592-a52a7a6a-a824-4d06-aab2-d08672be72f2.png)
+
+
 2.- Install python+[pip3](https://bootstrap.pypa.io/get-pip.py)
     - Install the recommended extensions for Python (VSCode suggestions)
-        ```bash
-        curl https://bootstrap.pypa.io/get-pip.py -o get-pip.py
 
-        python --version
-            --> Python X.XX.X
+```bash
+   curl https://bootstrap.pypa.io/get-pip.py -o get-pip.py
+   python --version
+```
+      
+$\verb+OUTPUT --> Python X.XX.X+$
 
-        python -m pip install --upgrade pip
-        ```
-    - Open cmd as administrator + VSCode WSL Extensions
-        ```bash
-        wsl --install
-        ```
-    - Ideally with $\verb+wsl+$ you can open VS ($\verb+code .+$) and run the commands as in linux
+```bash
+   python -m pip install --upgrade pip
+```
+
+
+![python](https://user-images.githubusercontent.com/80100549/218782513-44404d18-bdad-4bb5-b4f4-d68a41a473da.png)
+
+![python_install](https://user-images.githubusercontent.com/80100549/218782671-304a9b2b-b413-44d5-a3cb-74c03d5d8c6e.png)
+
+
+* Open cmd as administrator + VSCode WSL Extensions
+
+```bash
+   wsl --install
+```
+
+![wsl](https://user-images.githubusercontent.com/80100549/218782701-a3fbe9cf-1901-4b48-8aac-42b5dcc12393.png)
+
+* Ideally with $\verb+ wsl +$ you can open VS ($\verb+ code . +$) and run the commands as in Linux
 
 
 ***

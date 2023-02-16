@@ -2,7 +2,6 @@
 
 
 Converts the $\verb+.dat+$ files from $\verb+/data/MONTH/raw+$ into $\verb+.npz+$ files at $\verb+/data/MONTH/npy+$ 
-(se rompe si le pasas una run que no existe --> pmt problem)
 
 ```python
 runs = []; channels = []
@@ -203,7 +202,7 @@ With the cuts functions we also compute the SPE waveform (that can be visualized
 
 If everything is working as it should toy should obtain the following histograms (raw and fitted) and a txt file with the calibration parameters (if confirmed when asked through terminal)
 
-![output1_calibration](https://user-images.githubusercontent.com/80100549/216780517-83626377-c8d2-4175-a8bd-52f335516c99.png | width=50)
+![output1_calibration](https://user-images.githubusercontent.com/80100549/216780517-83626377-c8d2-4175-a8bd-52f335516c99.png)
 ![output2_calibration](https://user-images.githubusercontent.com/80100549/216780515-670d931d-8421-4d09-a590-9472c308d12a.png)
 ![output4_calibration](https://user-images.githubusercontent.com/80100549/216780646-c74b5aab-069f-466b-a547-d63fc52f7919.png)
 
@@ -217,7 +216,70 @@ If everything is working as it should toy should obtain the following histograms
 
 
 ## 06Deconvolution <a ID="deconvolution"></a>
+Before runing the deconvolution macro make sure you have a clean laser/led signal that can be used as a template. The macro will load the alpha runs and rescale the light signal to the SPE amplitude according to AveWvfSPE calculated at calibration stage.
 
+ - Firstly, the average wvfs are deconvolved. From these the gauss filter cut-off (from the wiener filter fit) is extracted and saved.
+ - Secondly, the previous calculated gauss filter is applied to deconvolve the ADC wvfs.
+ - Finally, the deconvolved wvfs are saved for further process using the standard workflow.  
+
+```python
+info = read_input_file(input_file)
+channels = []
+raw_runs = np.asarray(info["ALPHA_RUNS"]).astype(int)
+dec_runs = np.asarray(info["LIGHT_RUNS"]).astype(int)
+ref_runs = np.asarray(info["CALIB_RUNS"]).astype(int)
+SiPM_OV = 1 # Choose between OV value for SiPM in alpha run (0, 1 or 2)
+ana_ch = np.asarray(info["CHAN_TOTAL"]).astype(int)
+
+# for run, ch in product(np.arange(0,len(raw_runs)),np.arange(0,len(ana_ch))):
+for idx, run in enumerate(raw_runs):
+    for jdx, ch in enumerate(ana_ch):
+        my_runs = load_npy([run],[ch],preset="ANA",info=info,compressed=True)  # Select runs to be deconvolved (tipichaly alpha)     
+
+        if "SiPM" in str(my_runs[run][ch]["Label"]):
+            light_runs =  load_npy([dec_runs[SiPM_OV]],[ch],preset="CUTS",info=info,compressed=True) # Select runs to serve as dec template (tipichaly light)    
+            single_runs = load_npy([ref_runs[SiPM_OV]],[ch],preset="CUTS",info=info,compressed=True) # Select runs to serve as dec template scaling (tipichaly SPE)   
+        elif "SC" in str(my_runs[run][ch]["Label"]):
+            light_runs =  load_npy([dec_runs[idx]],[ch],preset="CUTS",info=info,compressed=True) # Select runs to serve as dec template (tipichaly light)    
+            single_runs = load_npy([ref_runs[idx]],[ch],preset="CUTS",info=info,compressed=True) # Select runs to serve as dec template scaling (tipichaly SPE)
+        else:
+            print("UNKNOWN DETECTOR LABEL!")
+        
+        keys = ["AveWvf","SER","AveWvf"] # keys contains the 3 labels required for deconvolution keys[0] = raw, keys[1] = det_response and keys[2] = deconvolution 
+
+        generate_SER(my_runs, light_runs, single_runs)
+
+        OPT = {
+            "NOISE_AMP": 1,
+            "FIX_EXP":True,
+            "LOGY":True,
+            "NORM":False,
+            "FOCUS":False,
+            "SHOW": True,
+            "SHOW_F_SIGNAL":True,
+            "SHOW_F_GSIGNAL":True,
+            "SHOW_F_DET_RESPONSE":True,
+            "SHOW_F_GAUSS":True,
+            "SHOW_F_WIENER":True,
+            "SHOW_F_DEC":True,
+            "WIENER_BUFFER": 800,
+            "THRLD": 1e-4,
+            }
+
+        deconvolve(my_runs,keys=keys,OPT=OPT)
+
+        OPT = {
+            "SHOW": False,
+            "FIXED_CUTOFF": True
+            }
+
+        keys[0] = "ADC"
+        keys[2] = "ADC"
+        deconvolve(my_runs,keys=keys,OPT=OPT)
+
+        save_proccesed_variables(my_runs,preset="DEC",info=info,force=True)
+        del my_runs,light_runs,single_runs
+```
 
 
 
