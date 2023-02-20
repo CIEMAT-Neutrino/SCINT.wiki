@@ -5,7 +5,6 @@ It is posible to run from a browser with a CIEMAT tool, you only need a $\verb+a
 Type in your browser:
 ```
 https://gaejupyter.ciemat.es/
-
 ```
 
 ![gaejupyter](https://user-images.githubusercontent.com/80100549/219389148-45dbcb20-1b1c-4ee7-8de4-aad1525aa568.png)
@@ -18,7 +17,6 @@ Open a terminal and insert the following commands:
 
 ```
 cd /home/nfs/user/**yourafsuser**
-
 ```
 ```
 git clone https://github.com/CIEMAT-Neutrino/CYTHON_TOOLS.git
