@@ -19,6 +19,8 @@ Open a terminal and insert the following commands:
 ```
 cd /home/nfs/user/**yourafsuser**
 
+```
+```
 git clone https://github.com/CIEMAT-Neutrino/CYTHON_TOOLS.git
 
 cd scripts
@@ -26,7 +28,8 @@ cd scripts
 sh setup.sh
 
 cd ../macros
-
+```
+```
 python3 XXmacro.py InputFile
 ```
 This way, we clone the repository to a location where you can move through the files (the CYTHON_TOOLS folder should appear in the sidebar). 
