@@ -29,7 +29,9 @@ cd ../macros
 
 python3 XXmacro.py InputFile
 ```
-This way, we clone the repository to a location where you can move through the files (the CYTHON_TOOLS folder should appear in the sidebar). Warning: for the latex module, it will ask for a sudo password. We are not sudo here, so we cannot install latex (do not worry about this).
+This way, we clone the repository to a location where you can move through the files (the CYTHON_TOOLS folder should appear in the sidebar). 
+
+Warning: while sh setup.sh is running it will ask for a sudo password for installing the latex module. We are not sudo here, so we cannot install latex (do not worry about this).
 
 In the input file you should introduce the information of the runs you want to analyse:
 
