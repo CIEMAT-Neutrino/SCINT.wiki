@@ -14,9 +14,10 @@ And introduce your $\verb+afs+$ credentials. You will access to a launcher from 
 
 ![launcher](https://user-images.githubusercontent.com/80100549/219389440-dd723bdb-ff6a-491f-9a12-5a260a336f9a.png)
 
-Open a terminal and try running the macros with:
+Open a terminal and insert the following commands:
 
 ```
+cd /home/nfs/user/**yourafsuser**
 
 git clone https://github.com/CIEMAT-Neutrino/CYTHON_TOOLS.git
 
@@ -27,8 +28,8 @@ sh setup.sh
 cd ../macros
 
 python3 XXmacro.py InputFile
-
 ```
+This way, we clone the repository to a location where you can move through the files (the CYTHON_TOOLS folder should appear in the sidebar). Warning: for the latex module, it will ask for a sudo password. We are not sudo here, so we cannot install latex (do not worry about this).
 
 In the input file you should introduce the information of the runs you want to analyse:
 
