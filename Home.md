@@ -325,6 +325,7 @@ git fetch #Updates the working tree with the repository in GitHub
 
 git pull #Dowloads the updates to your local copy
 ```
+More commands and info in the web ([git-cheat_sheet](https://about.gitlab.com/images/press/git-cheat-sheet.pdf))
 
 <!-- ## EXTRA
 
