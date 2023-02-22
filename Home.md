@@ -318,19 +318,12 @@ $\verb+OUTPUT --> Python X.XX.X+$
 To update the repository you have cloned you can run the following commands in a terminal:
 
 
-You will obtained the files you have changed or created. You can choose to add them (commit them) or ignore them (checkout):
 ```
-git status
-```
+git status #You will obtained the files you have changed or created. You can choose to add them (commit them) or ignore them (checkout)
 
-Updates the working tree with the repository in GitHub:
-```
-git fetch
-```
+git fetch #Updates the working tree with the repository in GitHub
 
-Dowloads the updates to your local copy:
-```
-git pull
+git pull #Dowloads the updates to your local copy
 ```
 
 <!-- ## EXTRA
