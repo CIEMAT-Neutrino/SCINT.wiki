@@ -313,8 +313,9 @@ $\verb+OUTPUT --> Python X.XX.X+$
 
 ***
 
-# :bulb: Git TIPS :bulb:<a ID="git"></a>
+# Git TIPS <a ID="git"></a>
 
+:bulb: 
 To update the repository you have cloned you can run the following commands in a terminal:
 
 
