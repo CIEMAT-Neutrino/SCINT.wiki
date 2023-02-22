@@ -29,6 +29,7 @@ $\large{\textbf{R. Alvarez, A. de la Torre, L. Perez, S. Manthey}} $
 * [How to RUN](#run)
     * [Linux](#linux)
     * [Windows](#windows)
+* [Git TIPS](#git)
 
 * [Look inside MACROS](https://github.com/CIEMAT-Neutrino/CYTHON_TOOLS/wiki/Look-inside-MACROS)
     * [00Raw2Np.py](https://github.com/CIEMAT-Neutrino/CYTHON_TOOLS/wiki/Look-inside-MACROS#00raw2np-)
@@ -312,6 +313,25 @@ $\verb+OUTPUT --> Python X.XX.X+$
 
 ***
 
+# :bulb: Git TIPS :bulb:<a ID="git"></a>
+
+To update the repository you have cloned you can run the following commands in a terminal:
+
+
+You will obtained the files you have changed or created. You can choose to add them (commit them) or ignore them (checkout):
+```
+git status
+```
+
+Updates the working tree with the repository in GitHub:
+```
+git fetch
+```
+
+Dowloads the updates to your local copy:
+```
+git pull
+```
 
 <!-- ## EXTRA
 
