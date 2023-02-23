@@ -15,24 +15,50 @@ And introduce your $\verb+afs+$ credentials. You will access to a launcher from 
 
 Open a terminal and insert the following commands:
 
+1.- Select the path directory you see on the left sidebar:
 ```
 cd /home/nfs/user/**yourafsuser**
 ```
+
+
+2.- Create a virtual enviroment where we can install the latest version of python
+```
+mkdir venv_python3.7
+
+cd venv_python3.7
+
+/cvmfs/sft.cern.ch/lcg/releases/Python/3.7.3-f4f57/x86_64-centos7-gcc7-opt/bin/python3 -m venv .
+
+source bin/activate
+```
+You should activate it each time you log in and want to use the python version installed there with `source /home/nfs/user/**yourafsuser/venv_python3.7/bin/activate`, whenever you want to deactivate it and run `deactivate` .
+
+
+3.-Clone the repository in your folder:
+
+Go to your home directory `cd /home/nfs/user/**yourafsuser**` and run
+
 ```
 git clone https://github.com/CIEMAT-Neutrino/CYTHON_TOOLS.git
+```
+This way, we clone the repository to a location where you can move through the files (the CYTHON_TOOLS folder should appear in the sidebar). 
+Activate your virtual enviroment `source /home/nfs/user/**yourafsuser/venv_python3.7/bin/activate` and intall the needed packages to run the macros (the installtion is needed only the first time you are configuring your virtual enviroment)
 
+```
 cd scripts
 
 sh setup.sh
 
 cd ../macros
 ```
+:warning: Warning: while sh setup.sh is running it may ask for a sudo password for installing the latex module. We are not sudo here, so we cannot install latex (do not worry about this).
+
+4.- Everything is prepared to run the macros and for that you can follow the structure that follows:
 ```
 python3 XXmacro.py InputFile
 ```
-This way, we clone the repository to a location where you can move through the files (the CYTHON_TOOLS folder should appear in the sidebar). 
 
-Warning: while sh setup.sh is running it will ask for a sudo password for installing the latex module. We are not sudo here, so we cannot install latex (do not worry about this).
+
 
 In the input file you should introduce the information of the runs you want to analyse:
 
