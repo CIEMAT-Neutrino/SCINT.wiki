@@ -145,7 +145,7 @@ Which will install all the dependencies added as requirements in $\verb+requirem
 
 
 
-> :heavy_check_mark: $\color{lightgreen}{SUCCESS}$ 
+> :heavy_check_mark: $$\color{lightgreen}{SUCCESS}$$ 
 > Everything is working well.
 
 Now you will have two new folders $\verb+\data+$ where we will store the raw and processed data and $\verb+\fit_data+$ where we will store txt files with results for the fits we perform.
