@@ -42,7 +42,15 @@ Go to your home directory `cd /home/nfs/user/**yourafsuser**` and run
 git clone https://github.com/CIEMAT-Neutrino/CYTHON_TOOLS.git
 ```
 This way, we clone the repository to a location where you can move through the files (the CYTHON_TOOLS folder should appear in the sidebar). 
-Activate your virtual enviroment `source /home/nfs/user/**yourafsuser**/venv_python3.7/bin/activate` and intall the needed packages to run the macros (the installtion is needed only the first time you are configuring your virtual enviroment)
+Activate your virtual enviroment `source /home/nfs/user/**yourafsuser**/venv_python3.7/bin/activate` and install the needed packages to run the macros (the installation is needed only the first time you are configuring your virtual enviroment).
+
+If is not the first time you are using the macros make sure you are using the last version and run:
+```
+git fetch
+git reset --hard HEAD
+git pull
+```
+:warning: This will RESET ALL YOUR local changes and get the last version of the main branch of the repository.
 
 ```
 cd scripts
