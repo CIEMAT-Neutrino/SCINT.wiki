@@ -4,6 +4,7 @@
 Converts the $\verb+.dat+$ files from $\verb+/data/MONTH/raw+$ into $\verb+.npz+$ files at $\verb+/data/MONTH/npy+$ 
 
 ```python
+
 runs = []; channels = []
 runs = np.append(runs,info["CALIB_RUNS"])
 runs = np.append(runs,info["LIGHT_RUNS"])
@@ -12,15 +13,10 @@ runs = np.append(runs,info["MUONS_RUNS"])
 
 channels = np.append(channels,info["CHAN_TOTAL"])
 
-# From the input txt file you can choose the extension of your input file
-# NEEDS UPDATE!
-# if info["RAW_DATA"][0] == "ROOT":
-#     print("----- Taking a .root file as input data -----")
-#     root2npy(runs.astype(int),channels.astype(int),info=info)
-
 if info["RAW_DATA"][0] == "DAT":
     print("----- Taking a .dat file as input data -----")
     binary2npy(runs.astype(int),channels.astype(int),info=info,compressed=True,force=False)
+
 ```
 
 :fast_forward: $\textcolor{orange}{RUN}$ (in `macros` folder)
@@ -46,21 +42,6 @@ This macro will process the {RawPedestal, RawPeak} variables for the RawADC that
 
 
 ```python
-try:
-    input_file = sys.argv[1]
-except IndexError:
-    input_file = input("Please select input File: ")
-
-info = read_input_file(input_file)
-runs = []; channels = []
-runs = np.append(runs,info["CALIB_RUNS"])
-# runs = np.append(runs,info["LIGHT_RUNS"])
-# runs = np.append(runs,info["ALPHA_RUNS"])
-# runs = np.append(runs,info["MUONS_RUNS"])
-
-channels = np.append(channels,info["CHAN_STNRD"])
-
-""" To-Do: Avoid using loop in this macro. Maybe "ADC" type dict can be loaded in lazy mode """
 
 # PRE-PROCESS RAW #
 for run, ch in product(runs.astype(int),channels.astype(int)):
@@ -71,7 +52,10 @@ for run, ch in product(runs.astype(int),channels.astype(int)):
     compute_pedestal_variables(my_runs,key="RawADC",label="Raw")
     print_keys(my_runs)
     delete_keys(my_runs,["RawADC"]) # Delete previous peak and pedestal variables
-    save_proccesed_variables(my_runs,"ALL",info=info, force=True)
+    save_proccesed_variables(my_runs,"ALL",info=info, force=False)
+    del my_runs
+    gc.collect()
+
 ```
 
 :fast_forward: $\textcolor{orange}{RUN}$ (in `macros` folder)
@@ -90,41 +74,24 @@ This macro will process the {Pedestal, Peak} variables for the ADC are computed 
 
 
 ```python
-try:
-    input_file = sys.argv[1]
-except IndexError:
-    input_file = input("Please select input File: ")
-
-info = read_input_file(input_file)
-runs = []; channels = []
-runs = np.append(runs,info["CALIB_RUNS"])
-# runs = np.append(runs,info["LIGHT_RUNS"])
-# runs = np.append(runs,info["ALPHA_RUNS"])
-# runs = np.append(runs,info["MUONS_RUNS"])
-
-channels = np.append(channels,info["CHAN_STNRD"])
-
-""" To-Do: Avoid using loop in this macro. Maybe "ADC" type dict can be loaded in lazy mode """
 
 # PROCESS WAVEFORMS (Run in loop to avoid memory issues)
 for run, ch in product(runs.astype(int),channels.astype(int)):
     
-    my_runs = load_npy([run],[ch],preset="RAW",info=info,compressed=True)
+    my_runs = load_npy([run],[ch],preset=str(info["LOAD_PRESET"][2]),info=info,compressed=True)
     compute_ana_wvfs(my_runs,debug=False)
 
     insert_variable(my_runs,np.ones(len(channels)),"PChannel") # Change polarity!
     compute_peak_variables(my_runs,key="ADC")                  # Compute new peak variables
     compute_pedestal_variables(my_runs,key="ADC",debug=False)  # Compute new ped variables
     
-    print_keys(my_runs)
-    average_wvfs(my_runs,centering="NONE")                     # Compute average wvfs
-    # # average_wvfs(my_runs,centering="PEAK") # Compute average wvfs VERY COMPUTER INTENSIVE!
-    # # average_wvfs(my_runs,centering="THRESHOLD") # Compute average wvfs EVEN MORE COMPUTER INTENSIVE!
-    integrate_wvfs(my_runs,["ChargeAveRange"],"AveWvf",["DAQ", 250],[0,100]) # Compute charge according to selected average wvf ("AveWvf", "AveWvfPeak", "AveWvfThreshold")
-    
+    # print_keys(my_runs)
+    average_wvfs(my_runs,centering="NONE") # Compute average wvfs centering (choose from: "NONE", "PEAK", "THRESHOLD")
+
     delete_keys(my_runs,["RawADC",'RawPeakAmp', 'RawPeakTime', 'RawPedSTD', 'RawPedMean', 'RawPedMax', 'RawPedMin', 'RawPedLim','RawPChannel']) # Delete branches to avoid overwritting
-    save_proccesed_variables(my_runs,"ALL",info=info, force=True)
+    save_proccesed_variables(my_runs,preset=str(info["SAVE_PRESET"][2]),info=info, force=False) # Try preset ANA
     del my_runs
+    gc.collect()
 ```
 
 In this macro we also compute the charge with:
@@ -142,6 +109,25 @@ It will be used for calibrating the sensors in the following macro.
 
 ## 03Integration <a ID="calibration"></a>
 
+for run, ch in product(runs.astype(int),channels.astype(int)):
+
+```python  
+
+    my_runs = load_npy([run],[ch],preset=str(info["LOAD_PRESET"][3]),info=info,compressed=True)
+    # print_keys(my_runs)
+
+    ## Align indivual waveforms + Average ##
+    # average_wvfs(my_runs,centering="PEAK") # Compute average wvfs VERY COMPUTER INTENSIVE!
+    # average_wvfs(my_runs,centering="THRESHOLD") # Compute average wvfs EVEN MORE COMPUTER INTENSIVE!
+
+    ## Charge Integration ##
+    integrate_wvfs(my_runs, info = info) # Compute charge according to selected average wvf from input file ("AveWvf", "AveWvfPeak", "AveWvfThreshold")
+    save_proccesed_variables(my_runs,preset=str(info["SAVE_PRESET"][3]),info=info, force=True)
+    del my_runs
+    gc.collect()
+
+```
+
 ## 04Calibration <a ID="calibration"></a>
 
 
@@ -149,44 +135,30 @@ Compute a calibration ($\verb+ChargeAveRange [pC]+$) histogram where the peaks f
 
 
 ```python
-try:
-    input_file = sys.argv[1]
-except IndexError:
-    input_file = input("Please select input File: ")
-
-info = read_input_file(input_file)
-
-runs = []; channels = []
-runs = np.append(runs,info["CALIB_RUNS"])
-channels = np.append(channels,info["CHAN_STNRD"])      
 
 for run, ch in product(runs.astype(int),channels.astype(int)):
-    my_runs = load_npy([run],[ch], branch_list=["ADC","ChargeAveRange"], info=info,compressed=True)#preset="ANA"
-
+    my_runs = load_npy([run],[ch], preset=str(info["LOAD_PRESET"][4]), info=info,compressed=True)
+    
     print_keys(my_runs)
 
-    int_key = ["ChargeAveRange"]
-    OPT = {
-        "LOGY": False,
-        "PRINT_KEYS":False,
-        "SHOW": True
-        }
+    ## Persistence Plot ##
+    # vis_persistence(my_runs)
 
     ## Calibration ##
     print("Run ", run, "Channel ", ch)
     popt, pcov, perr = calibrate(my_runs,int_key,OPT)
-    
-    ## Calibration parameters = mu,height,sigma,gain,sn0,sn1,sn2 ##
-    save_calibration = compute_cal_parameters(popt, pcov)
-    calibration_txt(run, ch, info=info, array_parameters=save_calibration)
+    # Calibration parameters = mu,height,sigma,gain,sn0,sn1,sn2 ##
+    calibration_txt(run, ch, popt, pcov, filename="gain",info=info)
     
     ## SPE Average Waveform ##
-    SPE_min_charge = popt[3]-popt[5]
-    SPE_max_charge = popt[3]+popt[5]
-    cut_min_max(my_runs, int_key, limits = {int_key[0]: [SPE_min_charge,SPE_max_charge]})
-    average_wvfs(my_runs,centering="NONE",cut_label="SPE")
+    if all(x !=-99 for x in popt):
+        SPE_min_charge = popt[3]-abs(popt[5])
+        SPE_max_charge = popt[3]+abs(popt[5])
+        cut_min_max(my_runs, int_key, limits = {int_key[0]: [SPE_min_charge,SPE_max_charge]})
+        average_wvfs(my_runs,centering="NONE",cut_label="SPE")
 
-    save_proccesed_variables(my_runs,info=info,branch_list=["AveWvfSPE"])
+        save_proccesed_variables(my_runs,info=info,branch_list=["AveWvfSPE"])
+
 ```
 
 The parameters are computed from the best fit parameters and covariance matrix obtained from the curve_fit function. These parameters are saved in a txt for each channel.
@@ -210,7 +182,25 @@ If everything is working as it should toy should obtain the following histograms
 
 ## 05Scintillation <a ID="scintillation"></a>
 
+```python
 
+## Visualize average waveforms by runs/channels ##
+my_runs = load_npy(runs.astype(int),channels.astype(int),branch_list=["Label","Sampling","AveWvf"],info=info,compressed=True) #Remember to LOAD your wvf
+vis_compare_wvf(my_runs, ["AveWvf"], compare="RUNS", OPT=OPT)
+
+for run, ch in product(runs.astype(int),channels.astype(int)):
+    my_runs = load_npy([run],[ch], branch_list=["ADC","TimeStamp","Sampling","ChargeAveRange", "NEventsChargeAveRange","AveWvf"], info=info,compressed=True)  #preset="ANA"
+    print_keys(my_runs)
+
+    ## Integrated charge (scintillation runs) ##
+    print("Run ", run, "Channel ", ch)
+
+    popt_ch = []; pcov_ch = []; perr_ch = []; popt_nevt = []; pcov_nevt = []; perr_nevt = []
+    popt, pcov, perr = charge_fit(my_runs, int_key, OPT); popt_ch.append(popt); pcov_ch.append(pcov); perr_ch.append(perr)
+    
+    scintillation_txt(run, ch, popt_ch, pcov_ch, filename="pC", info=info) ## Charge parameters = mu,height,sigma,nevents ## 
+
+```
 
 
 
@@ -223,25 +213,16 @@ Before runing the deconvolution macro make sure you have a clean laser/led signa
  - Finally, the deconvolved wvfs are saved for further process using the standard workflow.  
 
 ```python
-info = read_input_file(input_file)
-channels = []
-raw_runs = np.asarray(info["ALPHA_RUNS"]).astype(int)
-dec_runs = np.asarray(info["LIGHT_RUNS"]).astype(int)
-ref_runs = np.asarray(info["CALIB_RUNS"]).astype(int)
-SiPM_OV = 1 # Choose between OV value for SiPM in alpha run (0, 1 or 2)
-ana_ch = np.asarray(info["CHAN_TOTAL"]).astype(int)
-
-# for run, ch in product(np.arange(0,len(raw_runs)),np.arange(0,len(ana_ch))):
 for idx, run in enumerate(raw_runs):
     for jdx, ch in enumerate(ana_ch):
-        my_runs = load_npy([run],[ch],preset="ANA",info=info,compressed=True)  # Select runs to be deconvolved (tipichaly alpha)     
+        my_runs = load_npy([run],[ch],preset=str(info["LOAD_PRESET"][6]),info=info,compressed=True)  # Select runs to be deconvolved (tipichaly alpha)     
 
         if "SiPM" in str(my_runs[run][ch]["Label"]):
-            light_runs =  load_npy([dec_runs[SiPM_OV]],[ch],preset="CUTS",info=info,compressed=True) # Select runs to serve as dec template (tipichaly light)    
-            single_runs = load_npy([ref_runs[SiPM_OV]],[ch],preset="CUTS",info=info,compressed=True) # Select runs to serve as dec template scaling (tipichaly SPE)   
+            light_runs =  load_npy([dec_runs[SiPM_OV]],[ch],preset="EVA",info=info,compressed=True) # Select runs to serve as dec template (tipichaly light)    
+            single_runs = load_npy([ref_runs[SiPM_OV]],[ch],preset="EVA",info=info,compressed=True) # Select runs to serve as dec template scaling (tipichaly SPE)   
         elif "SC" in str(my_runs[run][ch]["Label"]):
-            light_runs =  load_npy([dec_runs[idx]],[ch],preset="CUTS",info=info,compressed=True) # Select runs to serve as dec template (tipichaly light)    
-            single_runs = load_npy([ref_runs[idx]],[ch],preset="CUTS",info=info,compressed=True) # Select runs to serve as dec template scaling (tipichaly SPE)
+            light_runs =  load_npy([dec_runs[idx]],[ch],preset="EVA",info=info,compressed=True) # Select runs to serve as dec template (tipichaly light)    
+            single_runs = load_npy([ref_runs[idx]],[ch],preset="EVA",info=info,compressed=True) # Select runs to serve as dec template scaling (tipichaly SPE)
         else:
             print("UNKNOWN DETECTOR LABEL!")
         
@@ -277,11 +258,12 @@ for idx, run in enumerate(raw_runs):
         keys[2] = "ADC"
         deconvolve(my_runs,keys=keys,OPT=OPT)
 
-        save_proccesed_variables(my_runs,preset="DEC",info=info,force=True)
+        save_proccesed_variables(my_runs,preset=str(info["SAVE_PRESET"][6]),info=info,force=True)
         del my_runs,light_runs,single_runs
+
+generate_input_file(input_file,info,label="Gauss")
+
 ```
-
-
 
 
 
@@ -292,24 +274,15 @@ We can visualize the individual events from the moment we pre-process the wavefo
 
 
 ```python
-try:
-    input_folder = sys.argv[1]
-    input_runs = sys.argv[2]
-    input_channels = sys.argv[3]
-except IndexError:
-    input_folder = input("Please select FOLDER (e.g Feb22_2): ")
-    input_runs = input("Please select RUNS (separated with commas): ")
-    input_channels = input("Please select CHANNELS (separated with commas): ")
-
+info     = read_input_file(input_file)
 runs     = [int(r) for r in input_runs.split(",")]
 channels = [int(c) for c in input_channels.split(",")]
 
-info = {"MONTH": [input_folder]}
 OPT  = {
     "MICRO_SEC":   True,
     "NORM":        False,                # Runs can be displayed normalised (True/False)
-    "LOGY":        False,               # Runs can be displayed in logy (True/False)
-    "SHOW_AVE":    "AveWvfSPE",             # If computed, vis will show average (AveWvf,AveWvfSPE,etc.)
+    "LOGY":        False,                # Runs can be displayed in logy (True/False)
+    "SHOW_AVE":    "AveWvf",             # If computed, vis will show average (AveWvf,AveWvfSPE,etc.)
     "SHOW_PARAM":  True,                 # Print terminal information (True/False)
     "CHARGE_KEY":  "ChargeAveRange",     # Select charge info to be displayed. Default: "ChargeAveRange" (if computed)
     "PEAK_FINDER": False,                # Finds possible peaks in the window (True/False)
@@ -318,30 +291,15 @@ OPT  = {
 ###################################
 
 ##### LOAD RUNS #####
-# my_runs = load_npy(runs,channels,preset="RAW",info=info,compressed=True)
-my_runs = load_npy(runs,channels,preset="ANA",info=info,compressed=True)
-print(my_runs[runs[0]][channels[0]].keys())
+my_runs = load_npy(runs,channels,preset="ANA",info=info,compressed=True) # preset could be RAW or ANA
 #####################
 
 ##### EVENT VISUALIZER #####
-# vis_npy(my_runs, ["RawADC"], evt_sel = -1, same_plot = False, OPT = OPT) # Input variables should be lists of integers
-vis_npy(my_runs, ["ADC"], evt_sel = -1, same_plot = False, OPT = OPT) # Input variables should be lists of integers
-#####################
+vis_npy(my_runs, ["ADC"],-1,OPT=OPT) # Remember to change key accordingly (ADC or RawADC)
+############################
 
-##### CUTS #####
-cut_min_max(my_runs, ["PeakAmp"], {"PeakAmp": [18,1000]})
-# cut_min_max_sim(my_runs, ["PeakAmp", "ChargeAveRange"], {"PeakAmp": [30,45], "ChargeAveRange": [1.2, 2]})
-# cut_lin_rel(my_runs, ["PeakAmp", "ChargeAveRange"])
-################
-
-##### HISTOGRAMS #####
-for r in runs:
-    for c in channels:
-        vis_var_hist(my_runs, r, c, "PeakAmp", [0.1,99.9], OPT = {"Show": True})
-        # vis_var_hist(my_runs, r, c, "ChargeAveRange",[0.1,99.9], {"Show": True})
-        # vis_two_var_hist(my_runs, r, c, ["PeakAmp", "ChargeAveRange"], OPT = {"Show": True})
-######################
 ```
+
 :fast_forward: $\textcolor{orange}{RUN}$ (in `macros` folder)
 ```bash
    python3 0XVisEvent.py MergeDebug 1 0,1
