@@ -145,7 +145,7 @@ Which will install all the dependencies added as requirements in $\verb+requirem
 
 
 
-> :heavy_check_mark: $\textcolor{lightgreen}{SUCCESS}$ 
+> :heavy_check_mark: $\textcolor{lightgreen}{SUCCESS}$
 > Everything is working well.
 
 Now you will have two new folders $\verb+\data+$ where we will store the raw and processed data and $\verb+\fit_data+$ where we will store txt files with results for the fits we perform.
@@ -161,10 +161,10 @@ You need to provide your afs user to access the folder with the raw data which i
 
 By default it is configured to copy one run of each type of Feb22_2 campaign (our reference campagin) but later on you can change it! The copied data (from pnfs) are stored in $\verb+\/data/Feb22_2/raw/runXX+$
 
-:space_invader:  $\textcolor{purple}{Recommendation \rightarrow}$ It is recommended not to change the content of the scripts so that anyone can run the library from scratch with the initial configuration (except to include improvements, of course). If you want to reuse any, copy it to a folder with your name that is not updated with git (see  $\verb+.gitignore+$ file). :space_invader: 
+:space_invader:  $\color{purple}{Recommendation \rightarrow}$ It is recommended not to change the content of the scripts so that anyone can run the library from scratch with the initial configuration (except to include improvements, of course). If you want to reuse any, copy it to a folder with your name that is not updated with git (see  $\verb+.gitignore+$ file). :space_invader: 
 
 
-> :bulb: $\textcolor{white}{Tip:}$
+> :bulb: $\color{white}{Tip:}$
 >
 > Now you can check the last script to get ideas on how the CYTHON TOOLs library works (```sh MergeDebug.sh```) However this is explained in more detail in the following sections.
 
@@ -172,7 +172,7 @@ By default it is configured to copy one run of each type of Feb22_2 campaign (ou
 ***
 ***
 
-> :information_source: $\textcolor{lightblue}{Info}$
+> :information_source: $\color{lightblue}{Info}$
 >
 > Ideally we want to work in $\verb+/pnfs/ciemat.es/data/neutrinos/FOLDER+$ and so we would mount the folder in our computer with:     
 
@@ -195,7 +195,7 @@ $\verb+data/MONTH/npy/runXX_chYY+$ with npz created. (npz_names=keys of the my_r
 To perform the analysis we will run the different macros. All of them need as input a txt file where we include the information of the runs we are analysing. In the $\verb+/input+$ folder you will find examples of txt files where we choose the runs/ch.
 
 
-:fast_forward: $\textcolor{orange}{Example}$ $\verb+MergeDebug.txt+$
+:fast_forward: $\color{orange}{Example}$ $\verb+MergeDebug.txt+$
 
 ```raw
    # Do not use spaces " " except between KEYWORD and input variables
@@ -330,11 +330,11 @@ More commands and info in the web ([git-cheat_sheet](https://about.gitlab.com/im
 
 <!-- ## EXTRA
 
-:information_source: $\textcolor{lightblue}{Info}$
-:fast_forward: $\textcolor{orange}{Example}$
-:bulb: $\textcolor{white}{Tip}$
-:space_invader:  $\textcolor{purple}{Issue}$
-:heavy_check_mark: $\textcolor{lightgreen}{Success}$
-:warning: $\textcolor{yellow}{Warning}$
-:x: $\textcolor{red}{Error}$
-:bangbang: $\textcolor{red}{Danger}$ -->
+:information_source: $\color{lightblue}{Info}$
+:fast_forward: $\color{orange}{Example}$
+:bulb: $\color{white}{Tip}$
+:space_invader:  $\color{purple}{Issue}$
+:heavy_check_mark: $\color{lightgreen}{Success}$
+:warning: $\color{yellow}{Warning}$
+:x: $\color{red}{Error}$
+:bangbang: $\color{red}{Danger}$ -->
