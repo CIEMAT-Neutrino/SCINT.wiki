@@ -312,3 +312,9 @@ The individual events of different channels can be visualized together and with 
 
 This macro could be used to visualize histograms (with/without applying cuts). In the following picture you can see different options (not all at the same time):
 ![Grabación de pantalla desde 01-02-23 12 46 21](https://user-images.githubusercontent.com/91522688/217506651-a1859d58-5fdb-45ed-a703-3c80c9951a3e.gif)
+
+> :bulb: $\color{white}{Tips:}$
+> 1. Make the zoom you need with the :mag:
+> 2. This will add one point you need to delete with the **right bottom** of your mouse
+> 3. Select the area you want to keep by adding points with the **left bottom**
+> 4. When you are ready click on the **mouse wheel** to confirm your selection
