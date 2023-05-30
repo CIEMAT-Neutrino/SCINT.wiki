@@ -25,6 +25,7 @@ $\large{\textbf{R. Alvarez, A. de la Torre, L. Perez, S. Manthey}} $
 ### Table of Contents
 
 * [Introduction](#introduction)
+* [SUMMARY](#summary)
 * [Getting Started - Setup](#setup)
 * [How to RUN](#run)
     * [Linux](#linux)
@@ -86,6 +87,45 @@ The idea is that all the functions used are compatible between them and moreover
 
 
 ***
+# SUMMARY <a ID="summary"></a>
+For a quick summary or just as a reminder follow the next steps:
+
+1.- Clone the repository:
+```bash
+   (sudo app install git)
+   git clone https://github.com/CIEMAT-Neutrino/CYTHON_TOOLS.git 
+   cd CYTHON_TOOLS
+   code .
+```
+
+2.- Install python3 and pip3:
+```bash
+   sudo apt update
+   sudo apt install python3-pip
+```
+
+3.- Install the packages needed for the library to run:
+```bash
+   cd scripts
+   sh setup.sh
+```
+
+4.- Have a look on the tutorial and templates folders to see how to visualize data and run the macros:
+```bash
+   cd 00Tutorial
+   juptyer notebook Tutorial.ipynb
+```
+Whenever you are done with the tutorial and you want to perform your analysis (please!) move to the macros and notebooks folders.
+This will allow us to keep the tutorial and templates folders as a reference for begginers.
+
+You can also create an ```scratch``` folder to test your files locally without adding them to the .
+
+5.- Run the macros:
+```bash
+   cd ../macros
+   python3 XXmacro.py InputFile
+```
+
 
 
 # Getting started - Setup <a ID="setup"></a>
