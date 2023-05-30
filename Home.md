@@ -29,7 +29,7 @@ $\large{\textbf{R. Alvarez, A. de la Torre, L. Perez, S. Manthey}} $
 * [Git TIPS](#git)
 
 * [Getting Started - Setup](#https://github.com/CIEMAT-Neutrino/CYTHON_TOOLS/wiki/1.Setup)
-* [How to RUN](https://github.com/CIEMAT-Neutrino/CYTHON_TOOLS/wiki/2Run)
+* [How to RUN](https://github.com/CIEMAT-Neutrino/CYTHON_TOOLS/wiki/2.Run)
     * [Linux](#linux)
     * [Windows](#windows)
 
