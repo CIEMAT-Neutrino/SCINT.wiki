@@ -81,7 +81,7 @@ The idea is that all the functions used are compatible between them and moreover
 
 </p>
 
-<img src="images/workflow.png" width="400" >
+<img src="images/workflow.png">
 
 ![workflow](https://user-images.githubusercontent.com/80100549/217308694-5d3eafe9-2555-4381-874c-226137d56ced.png)
 
