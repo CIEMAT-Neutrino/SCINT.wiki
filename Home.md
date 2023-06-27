@@ -28,7 +28,7 @@ $\large{\textbf{R. Alvarez, A. de la Torre, L. Perez, S. Manthey}} $
 * [SUMMARY](#summary)
 * [Git TIPS](#git)
 
-* [Getting Started - Setup](#https://github.com/CIEMAT-Neutrino/CYTHON_TOOLS/wiki/1.Setup)
+* [Getting Started - Setup](https://github.com/CIEMAT-Neutrino/CYTHON_TOOLS/wiki/1.Setup)
 * [How to RUN](https://github.com/CIEMAT-Neutrino/CYTHON_TOOLS/wiki/2.Run)
     * [Linux](#linux)
     * [Windows](#windows)
@@ -80,6 +80,8 @@ The idea is that all the functions used are compatible between them and moreover
 3. Electronics studies
 
 </p>
+
+<img src="images/workflow.png" width="400" >
 
 ![workflow](https://user-images.githubusercontent.com/80100549/217308694-5d3eafe9-2555-4381-874c-226137d56ced.png)
 
