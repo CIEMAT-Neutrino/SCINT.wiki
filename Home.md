@@ -43,14 +43,7 @@ $\large{\textbf{R. Alvarez, A. de la Torre, L. Perez, S. Manthey}} $
     * [06Deconvolution.py](https://github.com/CIEMAT-Neutrino/CYTHON_TOOLS/wiki/3.Look-inside-MACROS#06deconvolution-)
     * [0XVisEvent.py](https://github.com/CIEMAT-Neutrino/CYTHON_TOOLS/wiki/3.Look-inside-MACROS#0xvisevent-)
 
-* [Look inside LIB](https://github.com/CIEMAT-Neutrino/CYTHON_TOOLS/wiki/4.Look-inside-LIB)
-    * [io_functions.py](#io)
-    * [ana_functions.py](#ana)
-    * [wvf_functions.py](#wvf)
-    * [cal_functions.py](#cal)
-    * [vis_functions.py](#vis)
-    * [dec_functions.py](#dec)
-    * [fit_functions.py](#fit)
+* [Look inside LIB](Libraries.html)
 
 ***
 # Introduction <a ID="introduction"></a>
